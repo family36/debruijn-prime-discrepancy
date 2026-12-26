@@ -1,0 +1,21 @@
+{
+  "title": "Minimum Discrepancy of Order-Three de Bruijn Sequences over Prime Alphabets",
+  "creators": [
+    {
+      "name": "Yamamoto, Keita"
+    }
+  ],
+  "description": "<p>For every prime p, we prove that the minimum discrepancy of an order-three de Bruijn sequence on p symbols is three. The bound holds simultaneously on all cyclic intervals, counting absent symbols as having frequency zero. The construction joins cycles at matching pairs of symbols and matching count vectors modulo a common offset. A constant triple gives the matching lower bound.</p><p>The archive contains the preprint, LaTeX sources, a Lean 4.36.0 formalization, 21 explicit words, six certificates and verification programs. The formal proof uses 23 compiled evaluations for finite instances. The preprint was prepared with AI assistance and has not been peer reviewed. The paper, documentation and data are licensed under CC BY 4.0. The Lean and Python code is licensed under MIT.</p>",
+  "keywords": [
+    "de Bruijn sequences",
+    "discrepancy",
+    "combinatorics on words",
+    "finite fields",
+    "Lean"
+  ],
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "version": "1.0.0"
+}
