@@ -4,6 +4,8 @@
 
 [Read the PDF](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Verification guide](supplement/README.md) · [Citation](CITATION.cff)
 
+[Zenodo DOI 10.5281/zenodo.25646503](https://doi.org/10.5281/zenodo.25646503) · [GitHub release v1.0.0](https://github.com/family36/debruijn-prime-discrepancy/releases/tag/v1.0.0)
+
 ## In plain words
 
 Write `00010111` around a circle. Read three consecutive digits starting at
@@ -74,7 +76,7 @@ checks do not constitute journal peer review.
 **Suggested citation**
 
 Keita Yamamoto. *Minimum Discrepancy of Order-Three de Bruijn Sequences over
-Prime Alphabets*. Preprint, v1.0.0, 26 December 2026.
-[GitHub repository](https://github.com/family36/debruijn-prime-discrepancy).
+Prime Alphabets*. Preprint, v1.0.0, Zenodo, 26 December 2026.
+[https://doi.org/10.5281/zenodo.25646503](https://doi.org/10.5281/zenodo.25646503).
 
 [License](LICENSE) · CC BY 4.0 for the paper, documentation and data · MIT for code

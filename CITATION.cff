@@ -6,6 +6,7 @@ authors:
     given-names: Keita
 version: "1.0.0"
 date-released: 2026-12-26
+doi: "10.5281/zenodo.25646503"
 url: "https://github.com/family36/debruijn-prime-discrepancy"
 repository-code: "https://github.com/family36/debruijn-prime-discrepancy"
 license: [CC-BY-4.0, MIT]
