@@ -1,0 +1,167 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=28mm,top=27mm,bottom=28mm,headheight=15pt,headsep=10pt]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{newpxtext,newpxmath}
+\usepackage{microtype,booktabs,enumitem,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{164C62}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true,
+  pdftitle={Minimum Discrepancy of Order-Three de Bruijn Sequences over Prime Alphabets},
+  pdfsubject={Preprint v1.0.0, 26 December 2026},pdfauthor={Keita Yamamoto}]{hyperref}
+\usepackage{bookmark}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Minimum discrepancy of order-three de Bruijn sequences}
+\fancyhead[R]{\small K. Yamamoto}
+\fancyfoot[L]{\footnotesize\color{ink}Preprint\enspace v1.0.0\enspace / \enspace 26 December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\raggedbottom
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\setlist[enumerate]{leftmargin=2em,itemsep=2pt,topsep=4pt,label=(\roman*)}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\cls}{\operatorname{cl}}
+
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}
+\newcommand{\term}[1]{\textnormal{\texttt{#1}}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Minimum Discrepancy of Order-Three\\[4pt]
+de Bruijn Sequences over Prime Alphabets\par}
+\vspace{8pt}
+{\large Keita Yamamoto\par}
+\vspace{3pt}
+{\small\color{ink}Preprint\enspace v1.0.0\enspace / \enspace 26 December 2026\par}
+{\small\url{https://github.com/family36/debruijn-prime-discrepancy}\par}
+\end{center}
+\begin{abstract}
+For every prime \(p\), we prove that the minimum discrepancy of an
+order-three de Bruijn sequence on \(p\) symbols is three. Thus the
+imbalance forced by a constant triple suffices on every cyclic interval
+simultaneously. We arrange affine images of a short word into cycles and
+record symbol counts modulo a common offset at each vertex. Matching
+both the last two symbols and these counts lets us join the cycles
+without increasing the discrepancy. When \(p>73\) and the multiplicative
+order of \(3\) modulo \(p\) is at least \(16\), we place the joins
+successively and complete a permutation by the Cauchy--Davenport
+theorem. Explicit words handle the primes up to \(73\). Six further
+primes admit certificates of connectivity and closure, the largest
+for \(p=797161\). We supply the finite witnesses, checking algorithms
+and a Lean formalization.
+\end{abstract}
+
+\section{The interval problem}\label{sec:problem}
+Let \(S\) be an alphabet of size \(q\ge 2\). A cyclic word
+\(w=(w_i)_{i\in\Z/N\Z}\), \(N=q^3\), is a \emph{de Bruijn sequence of
+order three} if the map
+\[
+ i\longmapsto (w_i,w_{i+1},w_{i+2})
+\]
+is a bijection onto \(S^3\). Write \(C_a(I)\) for the number of occurrences
+of \(a\) in an interval \(I\) of successive positions, allowing any
+starting position and any length from \(1\) to \(N\). Its discrepancy and
+the optimum are
+\[
+ D(w)=\max_I \left(\max_{a\in S} C_a(I)-\min_{b\in S} C_b(I)\right),
+ \qquad d(q,3)=\min_{w}D(w),
+\]
+where the minimum on the right is over de Bruijn sequences. A symbol
+absent from \(I\) has count zero. In particular, the interval \(aaa\)
+forces \(D(w)\ge 3\).
+
+\begin{theorem}\label{thm:main}
+For every prime \(p\), we have \(d(p,3)=3\).
+\end{theorem}
+
+For order \(n\), the same constant-word argument gives a lower bound
+of \(n\). \'Alvarez, Becher, Mereb, Pajor and Soto~\cite[Theorem~1]{abmps}
+attain \(n\) on a binary alphabet and give an upper bound of \(n+1\)
+on larger alphabets. They conjecture that the lower bound is sharp
+except at order two on three or four symbols~\cite[Conjecture~1]{abmps}.
+Theorem~\ref{thm:main} gives the order-three, prime-alphabet part of
+this conjecture. In particular the binary case is known, and
+Table~2 of~\cite{abmps} records the ternary case. The public draft~\cite[Theorem~2
+and \S4.8]{imaami} treats order two and displays, among other examples,
+optimal order-three words on three and five symbols.
+
+\paragraph{What has to be joined.}
+Even when each cycle of a decomposition has small discrepancy,
+an interval across a join can combine two imbalances of the same
+sign. We choose count coordinates for all the cycles at once.
+For a given pair of symbols the count difference stays in one
+common interval of width three. At a join we require equality of the
+count coordinates as well as the usual two-letter overlap. This makes
+the width bound survive any number of joins.
+
+\'Alvarez et al.~\cite[Lemma~4, Theorems~2 and~3]{abmps} also recover
+the counts along a path by telescoping endpoint vectors modulo the
+all-ones vector. Their sufficient condition for the sharp bound asks
+for a Hamiltonian cycle in a prescribed subgraph and a common symbol
+in each pair of words of different depths. Here the endpoint vectors
+are sums of two indicator vectors, one from a fixed chain of sets.
+This gives the common width directly. We enforce connectivity by
+placing prescribed meetings between cycles.
+
+\paragraph{Earlier coverings.}
+Williams~\cite[pp.~157--159, Case~I]{williams49} uses ratios of
+successive differences and affine images to cover ordered triples
+of distinct treatments over a prime field. See also the
+residual-effect designs of Williams~\cite{williams50} and
+Niederreiter~\cite{niederreiter}. In the language of permutation
+designs, White~\cite[Theorem~8]{white} gives an affine construction
+for distinct triples for every odd prime. Our indexing of windows by
+ratios builds on this idea.
+
+Aldred et al.~\cite[pp.~946, 955]{aldred} describe both Nair's
+sequences~\cite{nair} for triples of distinct treatments and the designs
+of Dyke and Shelley~\cite{dyke}, which cover triples with unequal
+neighbors and admit a division into permutation blocks. The latter
+cover \(aba\) for \(a\ne b\), but the target triples exclude \(aab\),
+\(abb\) and \(aaa\). Here we use a repeated letter within each long
+block, repeat its endpoints across block boundaries and include
+singleton steps. This accounts for all equality patterns while
+allowing control of counts across joins.
+
+\paragraph{Plan of the proof.}
+For \(p\ge5\) put \(\ell=\ord_p(3)\). Table~\ref{tab:cases} separates
+the finite checks from the general argument. In the two large-alphabet
+cases we first produce a family of cycles from a permutation of the
+alphabet. Two tasks remain. A prefix of the permutation specifies
+where cycles can meet, and its remaining entries enforce a single
+linear equation that identifies the cycles. We first prove a sufficient
+condition for such a meeting, so the same construction can also be
+checked on a given permutation.
+\begin{table}[ht]
+\centering
+\caption{The four cases. The split uses \(\ord_p(3)\) only for \(p>73\).}
+\label{tab:cases}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Case & Primes & Evidence for the upper bound\\
+\midrule
+I & \(2,3\) & Two words printed in Section~\ref{sec:words}\\
+II & \(5\le p\le73\) & Nineteen words in the supplement\\
+III & \(p>73,\ \ell\ge16\) & General construction in Section~\ref{sec:large}\\
+IV & \(p>73,\ \ell\le15\) & Six certificates in Section~\ref{sec:certs}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{cycles}
+\input{joins}
+\input{finite}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

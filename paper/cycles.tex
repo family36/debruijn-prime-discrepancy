@@ -1,0 +1,191 @@
+\section{Count coordinates and joins}\label{sec:lift}
+
+For a word of length \(N\), cut at an arbitrary origin and write
+\(P_a(t)\) for the number of \(a\)'s in its first \(t\) letters,
+\(0\le t\le N\). Put \(\Delta_{ab}(t)=P_a(t)-P_b(t)\).
+The following observation applies the binary prefix calculation
+of Gabric and Sawada~\cite[Lemma~1.2, arXiv version]{gs} to each pair.
+The draft~\cite[\S4.8]{imaami} also uses ranges of pairwise differences
+in searching for words.
+
+\begin{lemma}[Prefix ranges]\label{lem:prefix}
+If each symbol has the same total count, then
+\[
+ D(w)=\max_{a\ne b}\left(\max_{0\le t\le N}\Delta_{ab}(t)
+                         -\min_{0\le t\le N}\Delta_{ab}(t)\right).
+\]
+\end{lemma}
+\begin{proof}
+The function \(\Delta_{ab}\) has equal values at \(0\) and \(N\).
+For any two cuts \(s,t\), take the forward interval from \(s\) to \(t\),
+using one full turn when the cuts coincide modulo \(N\), including
+\((s,t)=(N,0)\). Its count difference is
+\(\Delta_{ab}(t)-\Delta_{ab}(s)\), also when it wraps around the
+origin. These intervals exhaust all possibilities. Maximize first
+over the cuts and then over the ordered pair.
+\end{proof}
+
+Henceforth \(p\) is prime and \(S=\F\). Write \(e_a\) for a coordinate
+unit vector in \(\Z^S\) and \(\one_A\) for the indicator of \(A\subseteq S\).
+A \emph{position} is an element of
+\[
+ L=\Z^S/\Z\one_S.
+\]
+For \(X\in L\), each difference \(X_a-X_b\) is well defined. The quotient
+lets us ignore a complete copy of the alphabet.
+
+Consider finitely many nonempty cyclic words whose length-three windows
+together contain every triple exactly once. In each word, assign a
+position \(X_i\) to the cut just after its letter \(s_i\), so that
+\[
+ X_i=X_{i-1}+e_{s_i}\quad\text{in }L.
+\]
+Indices here are cyclic within the word. The \emph{lifted vertex} at the
+cut is \(V_i=((s_{i-1},s_i),X_i)\). Join two words in an undirected
+graph \(H\) when they have a lifted vertex in common.
+
+\begin{lemma}[Joining at equal positions]\label{lem:join}
+Suppose \(H\) is connected. If for each ordered pair \(a\ne b\)
+there is an interval of width three containing \(X_a-X_b\) for
+the positions of \emph{all} the words, then \(d(p,3)=3\).
+\end{lemma}
+\begin{proof}
+Identify equal lifted vertices. For every occurrence of a letter
+\(s_i\) put a directed edge from \(V_{i-1}\) to \(V_i\) with label
+\((s_{i-2},s_{i-1},s_i)\). The edges form a union of closed walks,
+so indegrees and outdegrees agree. The graph is weakly connected
+because \(H\) is connected. It has an Euler tour. Equivalently,
+start with one walk and splice in a remaining walk at any common
+vertex until none remain, which is possible by connectivity.
+
+Read the last letter of each edge label along the tour. The pair at
+the source of an edge consists of the letters read on the preceding
+two edges, by overlap at consecutive vertices. This holds cyclically,
+so the windows of the output are precisely the \(p^3\) edge labels.
+Along an interval with initial and final lifted positions \(X,Y\),
+the sum of the unit vectors of the output letters is \(Y-X\) in \(L\).
+Consequently
+\[
+ C_a(I)-C_b(I)=(Y_a-Y_b)-(X_a-X_b)\le3 .
+\]
+This includes a full turn. The constant window gives the reverse
+bound on the optimum.
+\end{proof}
+
+\section{A family of cycles in a common region}\label{sec:blocks}
+
+Assume \(p\ge5\). We first construct the windows and then specify the
+order of the blocks that carry them. All operations on symbols are
+in \(\F\). We index the letters of a word starting at zero.
+
+\subsection{An affine covering of the nonconstant triples}
+Define a word of length \(p+1\) by
+\[
+ R_0=0,\qquad R_1=-1/2,\qquad
+ R_i=-1/(i-1)\quad(2\le i\le p).
+\]
+Deleting \(R_1\) leaves a permutation of \(S\), since the entries
+\(R_2,\ldots,R_p\) run over \(\F^\times\). The repeated entry is
+\(R_1=R_3\), and \(R_p=1\). For \(a\in S,\ \delta\in\F^\times\) put
+\[
+ B(a,\delta)=(a+\delta R_i)_{i=0}^p,
+ \qquad E(a,\delta)=\bigl(a,\,B(a,\delta),\,a+\delta\bigr),
+\]
+where juxtaposed words are concatenated. Thus \(E\) repeats each
+endpoint of \(B\) once more.
+
+\begin{lemma}\label{lem:cover}
+The linear length-three windows of all the \(E(a,\delta)\) cover
+each nonconstant triple once.
+\end{lemma}
+\begin{proof}
+Let \(z_i=R_{i+1}-R_i\). We have \(z_0=z_1=-1/2\) and
+\(z_i=1/(i(i-1))\) for \(2\le i\le p-1\), all nonzero. The successive
+ratios \(z_{i+1}/z_i\) are
+\[
+ 1,\quad -1,\quad \frac{i-1}{i+1}\quad(2\le i\le p-2),
+\]
+where the last expression describes the remaining \(p-3\) terms.
+The fractional linear map \(x\mapsto(x-1)/(x+1)\) permutes
+\(\mathbb P^1(\F)\) and sends \(0,1,-1,\infty\) to
+\(-1,0,\infty,1\), respectively. Thus the ratios run through
+\(\F^\times\) once.
+
+Given a triple, let \(s,t\) be its consecutive differences. For a
+nonconstant triple the direction \([s:t]\) is defined. Within \(E\)
+the difference pairs, divided by \(\delta\), are
+\[
+ (0,z_0),\qquad (z_i,z_{i+1})\quad(0\le i\le p-2),\qquad
+ (z_{p-1},0).
+\]
+Hence the direction, equivalently \(t/s\) with the value \(\infty\)
+when \(s=0\), fixes the window index. The pair then fixes
+\(\delta\), and the first symbol fixes \(a\). In particular the
+direction of ratio \(-1\) accounts for equal first and last symbols.
+The two endpoint directions account for equal adjacent symbols.
+\end{proof}
+
+\subsection{A permutation schedules the repeated symbols}
+The block \(B(a,\delta)\) has one extra copy of \(a-\delta/2\).
+If we prescribe this extra letter as \(d_t\), the multiplier must be
+\(2(a-d_t)\), so the block ends at \(3a-2d_t\). This dictates
+the transition rule.
+
+Choose any permutation \(\pi=(d_0,\ldots,d_{p-1})\) of \(S\), called
+the schedule. On the \(p^2\) states \((t,a)\in\Z/p\Z\times S\) use the map
+\begin{equation}\label{eq:phi}
+ \Phi(t,a)=(t+1,3a-2d_t).
+\end{equation}
+It is a permutation since \(3\ne0\). At state \((t,a)\) write the word
+\[
+ W(t,a)=
+ \begin{cases}
+ (a), &a=d_t,\\
+ B(a,2(a-d_t)), &a\ne d_t .
+ \end{cases}
+\]
+Call the two possibilities a singleton and a block. Concatenate these
+words around each cycle of \(\Phi\). The first symbol at a state is
+\(a\), and the last symbol is the first symbol of the next state.
+A block contains each symbol once plus an extra \(d_t\), since its
+entries at indices \(1\) and \(3\) are both \(d_t\).
+
+Take \(D_t=\{d_0,\ldots,d_{t-1}\}\) for \(0\le t\le p\), and write
+\(a\prec b\) if \(a\) comes earlier in \(\pi\). Assign position
+\(\one_{D_t}\) just before \(W(t,a)\), adding \(e_s\) after each
+symbol \(s\).
+
+\begin{lemma}\label{lem:region}
+The cyclic words of \(\Phi\) cover all triples once. The assigned
+positions are consistent and satisfy the common bound
+\begin{equation}\label{eq:width}
+ -1\le X_a-X_b\le2\qquad(a\prec b).
+\end{equation}
+\end{lemma}
+\begin{proof}
+An ordered pair of successive starting symbols \(a,a'\) specifies
+\(d_t=(3a-a')/2\), hence exactly one state. Assign each window to
+the state containing its \emph{middle} letter. The letters immediately
+before and after \(W(t,a)\) are \(a\) and \(a'\), respectively.
+For \(a\ne a'\) the assigned windows are therefore those of
+\(E(a,a'-a)\). For \(a=a'\) there is just the window \(aaa\).
+Every middle letter belongs to one state occurrence, so
+Lemma~\ref{lem:cover} proves the covering assertion.
+
+In \(L\) each state adds \(e_{d_t}\), as the contribution
+\(\one_S\) from a block vanishes. The next position is consequently
+\(\one_{D_{t+1}}\), and \(\one_{D_p}=0=\one_{D_0}\) in \(L\).
+In particular every cycle closes in position.
+
+In a prefix of a block, remove the letter at index \(1\) if present
+and let \(J\) be the set of the other letters of the prefix.
+They are distinct. With \(\varepsilon\) indicating removal, the position is
+\[
+ X=\one_{D_t}+\varepsilon e_{d_t}+\one_J
+   =\one_{D_{t+\varepsilon}}+\one_J .
+\]
+For \(a\prec b\), the first indicator in the last expression contributes
+\(0\) or \(1\) to \(X_a-X_b\), and the second contributes between
+\(-1\) and \(1\). A singleton uses just the first indicator. This
+proves~\eqref{eq:width}. Reversing the pair gives the interval \([-2,1]\).
+\end{proof}

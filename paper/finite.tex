@@ -1,0 +1,211 @@
+\section{The finite witnesses}\label{sec:finite}
+
+The remainder of the proof is computer-assisted. We give tests on the
+raw witnesses that suffice independently of their discovery and of the
+formalization. File names in this section are relative to the
+\term{supplement} directory.
+
+\subsection{Direct words for Cases I and II}\label{sec:words}
+For \(p=2,3\), respectively, take the cyclic words
+\[
+ \term{00010111},\qquad \term{000122021110022210102011212}.
+\]
+Their cyclic triples exhaust the \(8\) and \(27\) possibilities.
+The range of \(\Delta_{01}\) is \([0,3]\) in both words. In the second,
+\(\Delta_{02}\) ranges from \(0\) to \(3\) and \(\Delta_{12}\) from
+\(-2\) to \(1\). The other direct witnesses, one array
+\term{certs/small/seq\_\(p\).npy} per prime, are for
+\[
+ 5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73 .
+\]
+Here and below, \(p\) in a file name is replaced by its decimal expansion.
+
+For reproducibility the following test is applied to each of the \(21\)
+words, including the two printed above. Use the representatives
+\(0,\ldots,p-1\) for the symbols.
+\begin{enumerate}
+\item Check the alphabet, length \(p^3\), and \(p^2\) occurrences of
+each letter.
+\item Form \(p^2w_i+pw_{i+1}+w_{i+2}\) at each cyclic index \(i\).
+Check that each integer from \(0\) to \(p^3-1\) occurs once.
+\item For each unordered pair of distinct symbols, compute the minimum
+and maximum of the running count difference, including the empty
+prefix. Check that the largest range length is three.
+\end{enumerate}
+All tests pass (\term{audit.py}, \(2\,013\,982\) windows in total).
+Step (ii) proves bijectivity by base-\(p\) encoding. Reversing a pair
+preserves its range length, so Lemma~\ref{lem:prefix} proves the claim
+about all cyclic intervals.
+
+\subsection{Which other primes need witnesses?}\label{sec:split}
+For \(p>73\), the condition \(\ell\le15\) holds precisely when
+\(p\mid 3^i-1\) for some \(1\le i\le15\). The least such \(i\) gives
+\(\ell\). Table~\ref{tab:factors} gives the complete factorizations.
+They can be checked by multiplication and trial division, with no trial
+divisor exceeding \(892\) needed to check primality of the listed factors.
+\begin{table}[ht]
+\centering
+\caption{Factorizations determining Case IV.}\label{tab:factors}
+\begin{tabular}{@{}rl@{\qquad}rl@{\qquad}rl@{}}
+\toprule
+\(i\)& \(3^i-1\) & \(i\)& \(3^i-1\) & \(i\)& \(3^i-1\)\\
+\midrule
+1 & \(2\) & 6 & \(2^3\cdot7\cdot13\) & 11 & \(2\cdot23\cdot3851\)\\
+2 & \(2^3\) & 7 & \(2\cdot1093\) & 12 & \(2^4\cdot5\cdot7\cdot13\cdot73\)\\
+3 & \(2\cdot13\) & 8 & \(2^5\cdot5\cdot41\) & 13 & \(2\cdot797161\)\\
+4 & \(2^4\cdot5\) & 9 & \(2\cdot13\cdot757\) & 14 & \(2^3\cdot547\cdot1093\)\\
+5 & \(2\cdot11^2\) & 10 & \(2^3\cdot11^2\cdot61\) & 15 & \(2\cdot11^2\cdot13\cdot4561\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Checking a schedule in Case IV}\label{sec:certs}
+A certificate \term{certs/cert\_\(p\).json} consists of the prime
+\(p\), a list \term{pi} and a list \term{times}. The following test
+uses exact arithmetic and zero-based indices.
+\begin{enumerate}
+\item Check \(p\ge5\) prime, and check that \term{pi} lists each
+integer from \(0\) to \(p-1\) once. Take this as the schedule.
+Compute the centers by~\eqref{eq:center} and check \(c_p=0\).
+\item Start a graph on all \(m+1\) classes. For each \(t\) in
+\term{times}, check \(0\le t\le p-4\). Put \(a=d_{t+1}\), \(b=d_t\).
+Verify that \((t,a)\) and \((t+3,b)\) write blocks. Compute their
+first five and first two symbols, respectively. Check~\eqref{eq:pair}
+and~\eqref{eq:multiset}. Add the undirected edge
+\[
+ \{\cls(a-c_t),\ \cls(b-c_{t+3})\}.
+\]
+\item Check that every class can be reached from \(\{0\}\).
+\end{enumerate}
+
+\begin{lemma}\label{lem:cert}
+A certificate passing these checks implies \(d(p,3)=3\).
+\end{lemma}
+\begin{proof}
+The first step gives Lemmas~\ref{lem:region} and~\ref{lem:classes}.
+Each tested edge joins two cycles at a common lifted vertex by
+Lemma~\ref{lem:match}, or stays within one cycle. Hence step (iii)
+implies connectivity of \(H\). Apply Lemma~\ref{lem:join}.
+\end{proof}
+
+To implement the class test, label \(y\) by \(y^\ell\) in \(\F\).
+Zero is alone in its fiber. For nonzero \(y,z\), equality of labels
+means \((y/z)^\ell=1\). The \(\ell\) powers of \(3\) with exponents
+\(0,\ldots,\ell-1\) exhaust the roots of \(X^\ell-1\), so equality
+is exactly membership in one class. It suffices to store the labels
+encountered on the edges and at zero and to count \(m+1\) distinct
+reachable labels.
+
+\begin{table}[ht]
+\centering
+\caption{Certificate checks. Reachability includes the zero class.}
+\label{tab:cert}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(p\)&\(\ell\)& \(c_p\)& Joins checked & Classes reached\\
+\midrule
+547 &14&0&39&40\\
+757 &9&0&84&85\\
+1093 &7&0&156&157\\
+3851 &11&0&350&351\\
+4561 &15&0&304&305\\
+797161 &13&0&61320&61321\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The program \term{audit.py} factors the fifteen integers, checks that
+the files cover exactly the required primes, and verifies every
+certificate. Table~\ref{tab:cert} records the results. In the supplied
+files the join times are \(0,4,\ldots,4m-4\). The schedules were
+found by sampling joins, ordering the remaining letters and searching
+over the orders within the last eight triples. Only the resulting
+witnesses enter the proof.
+
+No existence argument for the prefix or its completion is needed
+here. In particular, for \(p=757\) the formula in
+Lemma~\ref{lem:closure} gives \(5K+1=691<757\), and for \(p=1093\)
+it gives \(5K+1=771<1093\). In each case we check \(c_p=0\) directly.
+For \(p=797161\) we checked the schedule and its \(61\,320\) joins
+without expanding the \(506\,568\,440\,928\,284\,281\)-letter word.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Section~\ref{sec:words} covers \(p\le73\). For larger primes,
+Section~\ref{sec:large} applies if \(\ell\ge16\). Table~\ref{tab:factors}
+leaves just the six primes of Table~\ref{tab:cert}, for which
+Lemma~\ref{lem:cert} gives the conclusion. The lower bound holds
+for every alphabet of size at least two.
+\end{proof}
+
+\section{Formal verification and the finite computations}\label{sec:formal}
+
+The formal statement in \term{lean/AllPrimes.lean} is
+\[
+ \term{DBFinal.all\_primes}\;:\;
+ \forall\,p:\mathbb N,\quad \term{Nat.Prime}\ p\ \to\ \term{DBGoal.Optimal}\ p .
+\]
+In \term{Goal.lean}, a word maps \(\term{Fin}\,(p^3)\) to
+\(\term{Fin}\,p\). The predicate \term{Optimal} requires a word with
+bijective window map and the bound three. It also requires that for
+each de Bruijn word \(w\), every \(k\) satisfying
+\(\term{AtMost}\ w\ k\) be at least three. This predicate quantifies
+over all ordered symbol pairs, all starts, and lengths \(i+1\)
+with \(0\le i<p^3\). The formal argument uses integer representatives
+of positions with a common additive offset. When edges are indexed by
+the center of a triple, their source is the cut just after that center.
+
+\paragraph{Direct words.}
+For \(p=2,3,5,7\) the kernel checks an inverse for the window map and,
+for each ordered pair, a function on cyclic cuts taking values in
+\(\{0,1,2,3\}\). Its increment at a symbol is the change of the
+corresponding count difference. Telescoping bounds each interval.
+For the other \(17\) words the input supplies inverse window positions
+and upper bounds \(v_{ab}\) on the prefix differences. The check uses
+\(v_{ab}+v_{ba}\le3\) and equal final counts. When reading an \(a\),
+only differences with first symbol \(a\) can increase, so only that row
+of bounds needs checking at that step.
+
+\paragraph{Schedules.}
+The checker in \term{CertLogic.lean} verifies a left inverse for the
+schedule, which suffices for bijectivity on a finite set. It also checks
+the recurrence~\eqref{eq:center} against a table of centers with both
+endpoints zero. For \(a=d_{t+1}\) and \(b=d_t\) at each listed time it
+verifies
+\[
+ d_{t+2}=a+2(b-a),\qquad 3d_{t+3}=3a+2(b-a).
+\]
+These equations give~\eqref{eq:pattern} with
+\(\beta=a\) and \(\alpha=(b-a)/3\ne0\). The formal connectivity
+test uses the order of the rows. For row \(i\) with time \(t_i\),
+\(0\le i<m\), set
+\[
+ u_i=d_{t_i+1}-c_{t_i},\quad v_i=d_{t_i}-c_{t_i+3},\qquad
+ r_0=u_0,\quad r_{i+1}=v_i .
+\]
+For every \(y\in\F\) the checker verifies an index \(0\le j(y)\le m\)
+and an exponent \(e(y)\ge0\) with \(y=3^{e(y)}r_{j(y)}\). It also
+requires \(j(u_i)\le i\). Hence the edge in row \(i\) connects the
+class of \(r_{i+1}\) to that of some \(r_j\) with \(j\le i\).
+By induction every representative is connected to \(r_0\), and the
+power identities cover every class, including zero.
+
+\paragraph{Dependencies.}
+We checked the formalization with Lean 4.36.0 and Mathlib. The case
+split, the general construction, soundness of the finite tests, and
+the four kernel-checked instances use only the standard axioms
+\term{propext}, \term{Classical.choice} and \term{Quot.sound}.
+The final theorem additionally depends on \(23\) evaluations by
+\term{native\_decide}, one per remaining word or schedule. These
+evaluations require trust in the Lean compiler and runtime.
+The generators are outside the logical argument. Soundness is proved
+for the decoded mathematical data. Separately,
+\term{check\_evidence.py} regenerates the \(23\) packed tables
+from the raw data, compares them byte for byte and checks the four
+embedded instances. The reproduction guide gives the commands and
+file digests.
+
+\paragraph{Use of AI tools.}
+Claude was used in developing the construction and proof. Codex was
+used for formalization, computational checks, literature review,
+drafting and internal review. An earlier assessment also used Gemini.
+These checks do not constitute external peer review.

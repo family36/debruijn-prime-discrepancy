@@ -1,0 +1,25 @@
+cff-version: "1.2.0"
+message: "Please cite the preprint and give the version used for verification."
+title: "Minimum Discrepancy of Order-Three de Bruijn Sequences over Prime Alphabets"
+authors:
+  - family-names: Yamamoto
+    given-names: Keita
+version: "1.0.0"
+date-released: 2026-12-26
+url: "https://github.com/family36/debruijn-prime-discrepancy"
+repository-code: "https://github.com/family36/debruijn-prime-discrepancy"
+license: [CC-BY-4.0, MIT]
+keywords:
+  - de Bruijn sequences
+  - discrepancy
+  - combinatorics on words
+  - finite fields
+  - Lean
+abstract: >-
+  For every prime p, the minimum discrepancy of an order-three de Bruijn
+  sequence on p symbols is three. A construction joins cycles at matching
+  pairs of symbols and matching count vectors modulo a common offset.
+  It uses the Cauchy–Davenport theorem when p exceeds 73 and the order
+  of 3 modulo p is at least 16. Explicit words and six certificates
+  cover the remaining cases. The repository contains the preprint,
+  a Lean formalization, the finite witnesses and verification programs.

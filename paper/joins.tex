@@ -1,0 +1,233 @@
+\section{How a schedule connects cycles}\label{sec:classes}
+
+Define the centers by the recurrence
+\begin{equation}\label{eq:center}
+ c_0=0,\qquad c_{t+1}=3c_t-2d_t\quad(0\le t<p).
+\end{equation}
+We call \(c_p=0\) the \emph{closure condition}. It makes the centers
+periodic in time. By contrast, the positions in
+Lemma~\ref{lem:region} are consistent for every schedule.
+
+\subsection{Identifying the cycles}
+Put \(m=(p-1)/\ell\), and partition \(S\) into the class \(\{0\}\)
+and the \(m\) multiplicative cosets of \(\langle 3\rangle\) in
+\(\F^\times\). Denote the class of \(y\) by \(\cls(y)\).
+
+\begin{lemma}\label{lem:classes}
+Under closure, the cycles of \(\Phi\) are in bijection with the
+\(m+1\) classes. The cycle of \((t,a)\) has class \(\cls(a-c_t)\).
+\end{lemma}
+\begin{proof}
+In the coordinate \(y=a-c_t\), the action~\eqref{eq:phi} is
+\((t,y)\mapsto(t+1,3y)\), including the step back to time zero.
+This preserves the class. To reach \((t',3^j y)\) in these coordinates
+for \(y\ne0\), choose a nonnegative number of steps \(s\) satisfying
+\[
+ s\equiv t'-t\pmod p,\qquad s\equiv j\pmod\ell .
+\]
+This is possible since \(\ell\mid p-1\). For \(y=0\) just the first
+congruence suffices.
+\end{proof}
+
+\subsection{Recognizing a join locally}
+Suppose \(0\le t\le p-4\). Consider two states \(A=(t,a)\) and
+\(B=(t+3,b)\) that both write blocks. Denote their block entries
+by \(f_i\) and \(g_i\), respectively.
+
+\begin{lemma}[Local matching]\label{lem:match}
+The two cycles have a common lifted vertex if
+\begin{align}
+ (f_3,f_4)&=(g_0,g_1),\label{eq:pair}\\
+ \sum_{i=0}^{4}e_{f_i}
+   &= e_{d_t}+e_{d_{t+1}}+e_{d_{t+2}}+e_{g_0}+e_{g_1}.
+   \label{eq:multiset}
+\end{align}
+\end{lemma}
+\begin{proof}
+Compare the cuts after \(f_4\) and \(g_1\). The preceding ordered pairs
+agree by~\eqref{eq:pair}. Adding \(\one_{D_t}\) to both sides
+of~\eqref{eq:multiset} gives the two count positions, since
+\(D_{t+3}\) extends \(D_t\) by the three indicated letters. The
+equality counts multiplicities and already holds in \(\Z^S\).
+\end{proof}
+
+Why compare blocks whose times differ by three? The first prefix has three
+more letters than the second. After canceling the common pair,
+we need those three letters to be precisely the three intervening
+schedule entries, in some order. The following pattern achieves this
+and determines the two class arguments from the starting center.
+In Case III we will choose its parameters to attach a new class.
+
+\begin{lemma}[A local pattern]\label{lem:pattern}
+Let \(0\le t\le p-4\), \(u\in\F\), \(\alpha\in\F^\times\), and
+\(\beta=c_t+u\).
+Suppose
+\begin{equation}\label{eq:pattern}
+ (d_t,d_{t+1},d_{t+2},d_{t+3})
+       =(\beta+3\alpha,\ \beta,\ \beta+6\alpha,\ \beta+2\alpha).
+\end{equation}
+Then \((t,\beta)\) and \((t+3,\beta+3\alpha)\) satisfy
+Lemma~\ref{lem:match}. Under closure their classes are
+\(\cls(u)\) and \(\cls(27u+69\alpha)\).
+\end{lemma}
+\begin{proof}
+The four values are distinct, since each difference is, up to sign,
+\(1,2,3,4\) or \(6\) times \(\alpha\). Both states write blocks,
+with multipliers \(-6\alpha\) and \(2\alpha\). Their prefixes,
+aligned at the proposed join, are
+\[
+\begin{array}{r@{\quad}ccc|cc}
+ & f_0 & f_1 & f_2 & f_3 & f_4\\
+ A & \beta & \beta+3\alpha & \beta+6\alpha &
+      \beta+3\alpha & \beta+2\alpha\\
+ B & & & & \beta+3\alpha & \beta+2\alpha\\[-1pt]
+ & & & & g_0 & g_1
+\end{array}
+\]
+by the first five entries of \(R\). The first three entries of \(A\)
+are a permutation of \(d_t,d_{t+1},d_{t+2}\), proving both matching
+conditions. Three steps of~\eqref{eq:center} give
+\[
+ c_{t+3}=27c_t-18d_t-6d_{t+1}-2d_{t+2}
+        =c_t-26u-66\alpha .
+\]
+Subtracting this from \(\beta+3\alpha\) gives the claimed second
+argument. The first is \(\beta-c_t=u\). Apply Lemma~\ref{lem:classes}.
+\end{proof}
+
+\paragraph{Example.}
+The certificate for \(p=547\) begins with \((317,243,391,110)\).
+At \(t=0\) this is~\eqref{eq:pattern} with \(u=\beta=243\) and
+\(\alpha=207\). The first prefix is \((243,317,391,317,110)\).
+Its last two entries form the second prefix. The second position
+already counts \(317,243,391\) before that prefix starts, so both
+positions count \(317\) twice. The class arguments are \(243\)
+and \(58\), since \(c_3=259\). They are in different classes:
+their fourteenth powers are \(1\) and \(325\), respectively, whereas
+\(3^{14}=1\) in \(\mathbb F_{547}\).
+
+\section{Constructing the schedule in Case III}\label{sec:large}
+
+Throughout this section \(p>73\) and \(\ell\ge16\). Thus
+\(4m\le(p-1)/4\). We use \(4m\) entries to connect the classes
+and the others to satisfy closure. Until closure is established,
+classes are simply subsets of \(S\). We only identify them with
+cycles once the schedule is complete.
+
+\subsection{Joining one new class at a time}
+
+\begin{lemma}\label{lem:growth}
+There is a prefix of \(4m\) distinct entries consisting of patterns
+\eqref{eq:pattern} at times \(4i\), \(0\le i<m\), whose class
+pairs \(\{\cls(u_i),\cls(27u_i+69\alpha_i)\}\) connect all classes.
+\end{lemma}
+\begin{proof}
+List the nonzero classes in any order \(Q_0,\ldots,Q_{m-1}\), and
+put \(Q_m=\{0\}\). At stage \(i\), the classes up to \(Q_i\) have
+already been connected, initially just \(Q_0\). Let
+\(G_i=Q_0\cup\cdots\cup Q_i\), and let \(U_i\) be the set of the
+\(4i\) entries used so far. Fix \(v\in Q_{i+1}\). Vary \(u\)
+over \(G_i\) and take
+\[
+ c=c_{4i},\qquad \alpha=(v-27u)/69,\qquad \beta=c+u.
+\]
+Here \(c\) is fixed by the prefix. We have \(\alpha\ne0\), since
+\(27u\) belongs to the class of \(u\) and \(v\notin G_i\).
+In particular, the last step works with \(v=0\) because \(G_{m-1}\)
+contains only nonzero elements.
+
+In order, the four proposed entries are
+\begin{equation}\label{eq:entries}
+ c+\frac{v-4u}{23},\qquad c+u,\qquad
+ c+\frac{2v-31u}{23},\qquad c+\frac{2v+15u}{69}.
+\end{equation}
+The slopes \(-4/23,1,-31/23,15/69\) are nonzero since \(p>73\),
+so all four affine maps of \(u\) are injective.
+Each excludes at most \(4i\) candidates by taking a value in \(U_i\).
+Their union excludes at most \(16i\), whereas
+\[
+ |G_i|=(i+1)\ell\ \ge\ 16(i+1)>16i .
+\]
+Choose any surviving \(u\). We have \(4i+3\le4m-1<p\), so all four
+slots lie in the prefix. The entries are mutually distinct by
+Lemma~\ref{lem:pattern}, and the new edge attaches \(Q_{i+1}\) to
+the connected classes. This completes the induction.
+\end{proof}
+
+\subsection{Completing the schedule by an additive sumset}
+
+Iterating~\eqref{eq:center}, we see that \(c_p=0\) is equivalent to
+\begin{equation}\label{eq:closure}
+ \sum_{t=0}^{p-1}3^{p-1-t}d_t=0 ,
+\end{equation}
+since \(c_p\) is \(-2\) times this sum. Permuting disjoint groups
+of three entries will allow us to reach any prescribed residue.
+
+\begin{lemma}\label{lem:closure}
+Let \(N'=p-4m\ge9\) and \(K=\lfloor(N'-6)/3\rfloor\).
+If \(5K+1\ge p\), any prefix of \(4m\) distinct symbols can be
+completed to a schedule satisfying~\eqref{eq:closure}.
+\end{lemma}
+\begin{proof}
+As long as at least nine unused symbols remain, choose two distinct
+ones \(x,z\), and a third \(y\) for which
+\[
+ r=\frac{y-z}{x-z}\notin
+ \left\{-3,-\frac13,4,\frac14,\frac43,\frac34\right\}.
+\]
+There are at least seven candidates for \(y\), and the map to \(r\)
+is injective. Remove this triple and repeat. This leaves between six
+and eight symbols, so we have chosen \(K\) triples. Give triple
+\(j\), for \(0\le j<K\), the three consecutive slots starting at
+\(\tau_j=4m+3j\). Fix any ordering of the leftover symbols in the
+last \(N'-3K\) slots.
+
+If triple \(j\) is ordered as \(a,b,c\), its contribution
+to~\eqref{eq:closure} is
+\[
+ 3^{p-3-\tau_j}(9a+3b+c).
+\]
+Write \(A_j\) for the set of contributions from its six orders.
+The weight is nonzero. Subtracting \(13z\) from \(9a+3b+c\) and
+dividing by \(x-z\) replaces \(x,y,z\) by \(1,r,0\). We obtain
+\[
+ 9+3r,\quad 9+r,\quad 3+9r,\quad 1+9r,\quad 3+r,\quad 1+3r.
+\]
+For clarity, the differences of each entry from all later entries,
+in order and divided by \(2\), are
+\[
+ \begin{array}{rrrrr}
+ r&3-3r&4-3r&3+r&4\\
+  &3-4r&4-4r&3&4-r\\
+  & &1&4r&1+3r\\
+  & & &4r-1&3r\\
+  & & & &1-r
+ \end{array}
+\]
+None vanishes, by the exclusions and \(r\ne0,1\). Thus \(|A_j|=6\).
+
+For nonempty \(A,B\subseteq\F\), the Cauchy--Davenport theorem
+\cite{davenport} bounds the cardinality of the additive sumset
+\(A+B=\{a+b:a\in A,\ b\in B\}\) below by
+\(\min(p,|A|+|B|-1)\). Iteration gives
+\[
+ |A_0+\cdots+A_{K-1}|\ge\min(p,5K+1)=p .
+\]
+Choose one contribution from each set so that their sum cancels
+the fixed contribution of the prefix and leftover symbols. These
+choices can be realized simultaneously because the triples and their
+slots were fixed before choosing the orders.
+\end{proof}
+
+\paragraph{Conclusion of Case III.}
+The size bound gives \(N'\ge(3p+1)/4\ge9\). Since \(N'\) is integral,
+\[
+ K\ge\frac{N'-8}{3}\ge\frac{3p-31}{12},
+ \qquad 5K+1\ge\frac{15p-143}{12}\ge p ,
+\]
+the last step using \(3p\ge143\). Apply Lemma~\ref{lem:closure} to the
+prefix from Lemma~\ref{lem:growth}. The completion leaves \(c_t\)
+unchanged for \(t\le4m\). Lemmas~\ref{lem:classes} and~\ref{lem:pattern}
+now turn the chosen edges into actual meetings of the cycles. Thus
+\(H\) is connected. Lemmas~\ref{lem:region} and~\ref{lem:join} give
+\(d(p,3)=3\).
